@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse - Professional Film Production Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Cinematic) & Inter (Modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config for Specific Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cine-gold': '#d4af37', /* Metallic Gold */
+                        'cine-mustard': '#fbbf24', /* Brighter Amber */
+                        'cine-dark': '#0f0f0f', /* Deep Black */
+                        'cine-gray': '#1a1a1a', /* Dark Gray */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for nuances not covered by utilities */
+        body {
+            background-color: #0f0f0f;
+            color: #e5e5e5;
+        }
+        
+        .cine-text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Hover card effect */
+        .movie-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        /* FAQ Accordion Transition */
+        .faq-content {
+            transition: max-height 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        /* Back to Top Button */
+        #backToTop {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full z-50 bg-cine-dark/90 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold text-white flex items-center gap-2">
+                <i class="fas fa-film text-cine-mustard"></i>
+                CINE<span class="text-cine-mustard">VERSE</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-cine-mustard transition-colors text-sm uppercase tracking-widest">Home</a>
+                <a href="#about" class="hover:text-cine-mustard transition-colors text-sm uppercase tracking-widest">About</a>
+                <a href="#services" class="hover:text-cine-mustard transition-colors text-sm uppercase tracking-widest">Services</a>
+                <a href="#projects" class="hover:text-cine-mustard transition-colors text-sm uppercase tracking-widest">Projects</a>
+                <a href="#contact" class="hover:text-cine-mustard transition-colors text-sm uppercase tracking-widest">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cine-gray border-t border-white/10 absolute w-full">
+            <a href="#home" class="block px-6 py-3 border-b border-white/5 hover:bg-white/5 hover:text-cine-mustard">Home</a>
+            <a href="#about" class="block px-6 py-3 border-b border-white/5 hover:bg-white/5 hover:text-cine-mustard">About</a>
+            <a href="#services" class="block px-6 py-3 border-b border-white/5 hover:bg-white/5 hover:text-cine-mustard">Services</a>
+            <a href="#projects" class="block px-6 py-3 border-b border-white/5 hover:bg-white/5 hover:text-cine-mustard">Projects</a>
+            <a href="#contact" class="block px-6 py-3 hover:bg-white/5 hover:text-cine-mustard">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-black/70"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="mb-4 inline-block px-4 py-1 border border-cine-mustard text-cine-mustard rounded-full text-xs tracking-[0.2em] uppercase">Cinematic Excellence</div>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 cine-text-shadow leading-tight">
+                Bringing Stories <br> To <span class="text-cine-mustard">Life</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Kami adalah studio produksi film yang berdedikasi untuk menciptakan visual yang memukau dan narasi yang mendalam.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#projects" class="px-8 py-3 bg-cine-mustard text-cine-dark font-bold rounded hover:bg-yellow-400 transition transform hover:scale-105">
+                    View Portfolio
+                </a>
+                <a href="#contact" class="px-8 py-3 border border-white text-white font-bold rounded hover:bg-white hover:text-cine-dark transition transform hover:scale-105">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+        <!-- Scroll Down Indicator -->
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-cine-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop" alt="Filming Scene" class="rounded-lg shadow-2xl grayscale hover:grayscale-0 transition duration-500 w-full object-cover h-[400px]">
+                        <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-cine-mustard p-1 hidden md:flex items-center justify-center rounded-lg shadow-lg">
+                            <div class="text-center text-cine-dark">
+                                <span class="block text-4xl font-bold font-serif">10+</span>
+                                <span class="text-sm font-bold uppercase">Years Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">About Us</h3>
+                    <h2 class="text-4xl font-serif font-bold text-white mb-6">We Are The Architects of Dreams</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        CineVerse didirikan dengan satu tujuan: menangkap emosi manusia melalui lensa kamera. Dari film indie hingga produksi komersial skala besar, kami memadukan teknologi canggih dengan seni bercerita klasik.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check-circle text-cine-mustard mr-3"></i> Award Winning Directors
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check-circle text-cine-mustard mr-3"></i> 4K & 8K Production Quality
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check-circle text-cine-mustard mr-3"></i> Professional Color Grading
+                        </li>
+                    </ul>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Signature_sample.svg" alt="Signature" class="h-12 invert opacity-70">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 bg-cine-gray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">What We Do</h3>
+                <h2 class="text-4xl font-serif font-bold text-white">Our Production Services</h2>
+                <div class="w-20 h-1 bg-cine-mustard mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-cine-dark p-8 rounded border border-white/5 hover:border-cine-mustard/50 transition group movie-card">
+                    <div class="text-4xl text-cine-mustard mb-6 group-hover:scale-110 transition-transform inline-block">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Pre-Production</h3>
+                    <p class="text-gray-400">Konsep cerita, penulisan naskah, casting talent, hingga pencarian lokasi syuting yang sempurna untuk visi Anda.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-cine-dark p-8 rounded border border-white/5 hover:border-cine-mustard/50 transition group movie-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-cine-mustard/10 rounded-bl-full"></div>
+                    <div class="text-4xl text-cine-mustard mb-6 group-hover:scale-110 transition-transform inline-block">
+                        <i class="fas fa-clapperboard"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Filming & Production</h3>
+                    <p class="text-gray-400">Eksekusi syuting dengan peralatan kamera cinema high-end, pencahayaan profesional, dan kru berpengalaman.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-cine-dark p-8 rounded border border-white/5 hover:border-cine-mustard/50 transition group movie-card">
+                    <div class="text-4xl text-cine-mustard mb-6 group-hover:scale-110 transition-transform inline-block">
+                        <i class="fas fa-photo-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Post-Production</h3>
+                    <p class="text-gray-400">Editing, visual effects (VFX), color grading, dan sound design untuk memberikan sentuhan akhir yang magis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-16 bg-cine-dark border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <i class="fas fa-film text-4xl text-gray-600 mb-4 hover:text-cine-mustard transition"></i>
+                    <h4 class="text-white font-bold">Cinema Cameras</h4>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-microphone-alt text-4xl text-gray-600 mb-4 hover:text-cine-mustard transition"></i>
+                    <h4 class="text-white font-bold">Dolby Sound</h4>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-lightbulb text-4xl text-gray-600 mb-4 hover:text-cine-mustard transition"></i>
+                    <h4 class="text-white font-bold">Creative Lighting</h4>
+                </div>
+                <div class="p-4">
+                    <i class="fas fa-drone text-4xl text-gray-600 mb-4 hover:text-cine-mustard transition"></i>
+                    <h4 class="text-white font-bold">Aerial Shots</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS / PORTFOLIO -->
+    <section id="projects" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">Featured Works</h3>
+                    <h2 class="text-4xl font-serif font-bold text-white">Recent Productions</h2>
+                </div>
+                <a href="#" class="text-white hover:text-cine-mustard mt-4 md:mt-0 transition border-b border-cine-mustard pb-1">View All Projects</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?q=80&w=1887&auto=format&fit=crop" alt="Project 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-cine-mustard text-xs font-bold uppercase">Documentary</span>
+                            <h3 class="text-2xl font-bold text-white">The Last Frontier</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop" alt="Project 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-cine-mustard text-xs font-bold uppercase">Commercial</span>
+                            <h3 class="text-2xl font-bold text-white">Neon City Lights</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=2056&auto=format&fit=crop" alt="Project 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-cine-mustard text-xs font-bold uppercase">Music Video</span>
+                            <h3 class="text-2xl font-bold text-white">Echoes of Silence</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1596727147705-54a9d0860587?q=80&w=2070&auto=format&fit=crop" alt="Project 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-cine-mustard text-xs font-bold uppercase">Short Film</span>
+                            <h3 class="text-2xl font-bold text-white">The Directors Cut</h3>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Project 5 -->
+                 <div class="group relative overflow-hidden rounded-lg h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?q=80&w=1974&auto=format&fit=crop" alt="Project 5" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-cine-mustard text-xs font-bold uppercase">Behind The Scene</span>
+                            <h3 class="text-2xl font-bold text-white">Studio 54</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="team" class="py-20 bg-cine-gray">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">The Crew</h3>
+            <h2 class="text-4xl font-serif font-bold text-white mb-16">Meet The Minds</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team 1 -->
+                <div class="group">
+                    <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-cine-dark mb-4 group-hover:border-cine-mustard transition">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Director" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition">
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Alex Morgan</h4>
+                    <p class="text-cine-mustard text-sm uppercase tracking-wide">Director</p>
+                </div>
+                <!-- Team 2 -->
+                <div class="group">
+                    <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-cine-dark mb-4 group-hover:border-cine-mustard transition">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Producer" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition">
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Sarah Jenkins</h4>
+                    <p class="text-cine-mustard text-sm uppercase tracking-wide">Producer</p>
+                </div>
+                <!-- Team 3 -->
+                <div class="group">
+                    <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-cine-dark mb-4 group-hover:border-cine-mustard transition">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="DOP" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition">
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Marcus Chen</h4>
+                    <p class="text-cine-mustard text-sm uppercase tracking-wide">Cinematographer</p>
+                </div>
+                <!-- Team 4 -->
+                <div class="group">
+                    <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-cine-dark mb-4 group-hover:border-cine-mustard transition">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Editor" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition">
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Elara Vance</h4>
+                    <p class="text-cine-mustard text-sm uppercase tracking-wide">Lead Editor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-20 bg-cine-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">Packages</h3>
+                <h2 class="text-4xl font-serif font-bold text-white">Production Rates</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="bg-cine-gray p-8 rounded-lg border border-white/5 text-center hover:border-white/20 transition">
+                    <h4 class="text-xl font-bold text-white mb-2">Indie</h4>
+                    <p class="text-gray-400 text-sm mb-6">Short Films & MV</p>
+                    <div class="text-4xl font-serif font-bold text-cine-mustard mb-6">$1,500</div>
+                    <ul class="text-gray-300 text-left space-y-3 mb-8 text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> 1 Day Shoot</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> 2 Cameras (4K)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Basic Editing</li>
+                        <li class="flex items-center opacity-50"><i class="fas fa-times w-6"></i> VFX & Animation</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-2 border border-white text-white hover:bg-white hover:text-black transition rounded">Select Plan</a>
+                </div>
+                
+                <!-- Tier 2 (Highlighted) -->
+                <div class="bg-neutral-800 p-8 rounded-lg border-2 border-cine-mustard text-center transform md:-translate-y-4 shadow-[0_0_20px_rgba(251,191,36,0.2)] relative">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-cine-mustard text-black text-xs font-bold px-3 py-1 rounded-full uppercase">Most Popular</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Studio</h4>
+                    <p class="text-gray-400 text-sm mb-6">Commercials & Branding</p>
+                    <div class="text-4xl font-serif font-bold text-cine-mustard mb-6">$5,000</div>
+                    <ul class="text-gray-300 text-left space-y-3 mb-8 text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> 3 Days Shoot</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Cinema Rig (RED/Arri)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Advanced Editing & Color</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Drone Footage</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 bg-cine-mustard text-black font-bold hover:bg-yellow-400 transition rounded">Select Plan</a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-cine-gray p-8 rounded-lg border border-white/5 text-center hover:border-white/20 transition">
+                    <h4 class="text-xl font-bold text-white mb-2">Blockbuster</h4>
+                    <p class="text-gray-400 text-sm mb-6">Full Feature Production</p>
+                    <div class="text-4xl font-serif font-bold text-cine-mustard mb-6">Custom</div>
+                    <ul class="text-gray-300 text-left space-y-3 mb-8 text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Full Production Crew</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Multiple Locations</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Casting & Scripting</li>
+                        <li class="flex items-center"><i class="fas fa-check text-cine-mustard w-6"></i> Full CGI & VFX Support</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-2 border border-white text-white hover:bg-white hover:text-black transition rounded">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-20 bg-cover bg-fixed relative" style="background-image: url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=2070&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-black/80"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl font-serif font-bold text-white text-center mb-12">What They Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-cine-gray/50 backdrop-blur p-8 rounded border-l-4 border-cine-mustard">
+                    <div class="flex text-cine-mustard mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"CineVerse mengubah naskah kasar kami menjadi mahakarya visual. Perhatian mereka terhadap pencahayaan dan framing sungguh luar biasa."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h5 class="text-white font-bold">James Cameron (Not that one)</h5>
+                            <p class="text-gray-400 text-sm">Indie Filmmaker</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cine-gray/50 backdrop-blur p-8 rounded border-l-4 border-cine-mustard">
+                    <div class="flex text-cine-mustard mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Profesional, tepat waktu, dan hasil akhir melebihi ekspektasi. Tim post-production mereka adalah penyihir sejati."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h5 class="text-white font-bold">Anna Wintour</h5>
+                            <p class="text-gray-400 text-sm">Fashion Brand Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-20 bg-cine-gray">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-white">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-white/10 rounded bg-cine-dark overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-bold text-white">Berapa lama proses produksi film pendek?</span>
+                        <i class="fas fa-plus text-cine-mustard transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-neutral-900">
+                        <p class="px-6 py-4 text-gray-400 border-t border-white/5">
+                            Tergantung kompleksitas, biasanya memakan waktu 2 minggu untuk pra-produksi, 2-3 hari syuting, dan 2 minggu pasca-produksi. Total sekitar 1 bulan.
+                        </p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-white/10 rounded bg-cine-dark overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-bold text-white">Apakah Anda menyediakan peralatan sendiri?</span>
+                        <i class="fas fa-plus text-cine-mustard transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-neutral-900">
+                        <p class="px-6 py-4 text-gray-400 border-t border-white/5">
+                            Ya, kami memiliki in-house equipment termasuk kamera cinema (RED, Sony Cinema Line), lampu, drone, dan peralatan audio profesional.
+                        </p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-white/10 rounded bg-cine-dark overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-bold text-white">Bisakah saya menyewa tim hanya untuk editing?</span>
+                        <i class="fas fa-plus text-cine-mustard transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-neutral-900">
+                        <p class="px-6 py-4 text-gray-400 border-t border-white/5">
+                            Tentu saja. Kami menawarkan layanan terpisah untuk Pre-production, Production, dan Post-production sesuai kebutuhan Anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="blog" class="py-20 bg-cine-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-serif font-bold text-white text-center mb-12">Latest From The Studio</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="bg-cine-gray rounded overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Blog 1">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-cine-mustard text-xs font-bold uppercase">Tips & Tricks</span>
+                        <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-cine-mustard transition">Lighting 101: Cinematic Mood</h3>
+                        <p class="text-gray-400 text-sm mb-4">Bagaimana mengatur pencahayaan 3-titik untuk menciptakan mood dramatis dalam adegan interior.</p>
+                        <a href="#" class="text-white hover:text-cine-mustard text-sm font-bold">Read More &rarr;</a>
+                    </div>
+                </article>
+                 <!-- Article 2 -->
+                 <article class="bg-cine-gray rounded overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?q=80&w=2069&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Blog 2">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-cine-mustard text-xs font-bold uppercase">Industry News</span>
+                        <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-cine-mustard transition">The Rise of Indie Cinema</h3>
+                        <p class="text-gray-400 text-sm mb-4">Mengapa festival film independen kini menjadi sorotan utama bagi distributor besar.</p>
+                        <a href="#" class="text-white hover:text-cine-mustard text-sm font-bold">Read More &rarr;</a>
+                    </div>
+                </article>
+                 <!-- Article 3 -->
+                 <article class="bg-cine-gray rounded overflow-hidden group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1535016120720-40c6874c3b1c?q=80&w=1964&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Blog 3">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-cine-mustard text-xs font-bold uppercase">Gear Review</span>
+                        <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-cine-mustard transition">Sony FX6 vs RED Komodo</h3>
+                        <p class="text-gray-400 text-sm mb-4">Perbandingan mendalam dua kamera cinema paling populer di tahun 2024.</p>
+                        <a href="#" class="text-white hover:text-cine-mustard text-sm font-bold">Read More &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-cine-gray border-t border-cine-mustard/20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-cine-mustard font-bold uppercase tracking-wider mb-2">Get In Touch</h3>
+                    <h2 class="text-4xl font-serif font-bold text-white mb-6">Let's Create Something Epic</h2>
+                    <p class="text-gray-400 mb-8">Punya ide cerita? Atau butuh video komersial? Hubungi kami untuk konsultasi gratis.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-cine-dark rounded flex items-center justify-center text-cine-mustard mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold">Studio Location</h5>
+                                <p class="text-gray-400 text-sm">Jl. Industri Film No. 12, Jakarta Selatan, ID</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-cine-dark rounded flex items-center justify-center text-cine-mustard mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold">Email Us</h5>
+                                <p class="text-gray-400 text-sm">hello@cineverse.studio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-cine-dark rounded flex items-center justify-center text-cine-mustard mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold">Call Us</h5>
+                                <p class="text-gray-400 text-sm">+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="bg-cine-dark p-8 rounded shadow-lg border border-white/5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" placeholder="Name" class="w-full bg-cine-gray border border-white/10 p-3 rounded text-white focus:border-cine-mustard focus:outline-none">
+                        <input type="email" placeholder="Email" class="w-full bg-cine-gray border border-white/10 p-3 rounded text-white focus:border-cine-mustard focus:outline-none">
+                    </div>
+                    <input type="text" placeholder="Subject / Project Type" class="w-full bg-cine-gray border border-white/10 p-3 rounded text-white focus:border-cine-mustard focus:outline-none mb-4">
+                    <textarea rows="4" placeholder="Tell us about your project..." class="w-full bg-cine-gray border border-white/10 p-3 rounded text-white focus:border-cine-mustard focus:outline-none mb-6"></textarea>
+                    <button type="submit" class="w-full bg-cine-mustard text-cine-dark font-bold py-3 rounded hover:bg-yellow-400 transition uppercase tracking-widest">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-10 border-t border-white/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <a href="#" class="text-2xl font-serif font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-film text-cine-mustard"></i> CINEVERSE
+                </a>
+                <p class="text-gray-500 text-sm mt-2">&copy; 2024 CineVerse Studio. All rights reserved.</p>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-cine-mustard transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cine-mustard transition"><i class="fab fa-youtube text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cine-mustard transition"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cine-mustard transition"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-cine-mustard text-cine-dark w-12 h-12 rounded-full shadow-lg items-center justify-center opacity-0 cursor-pointer hover:bg-yellow-400 z-50 hidden md:flex" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up font-bold"></i>
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when link is clicked
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // 2. Navbar Color Change on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/95', 'shadow-md');
+                navbar.classList.remove('bg-cine-dark/90');
+            } else {
+                navbar.classList.remove('bg-black/95', 'shadow-md');
+                navbar.classList.add('bg-cine-dark/90');
+            }
+        });
+
+        // 3. FAQ Accordion Logic
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.fa-plus');
+            
+            // Toggle Content
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = "rotate(0deg)";
+            } else {
+                // Close other open FAQs (optional, removes "accordion" strictness if commented out)
+                document.querySelectorAll('.faq-content').forEach(el => el.style.maxHeight = null);
+                document.querySelectorAll('.fa-plus').forEach(el => el.style.transform = "rotate(0deg)");
+
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = "rotate(45deg)";
+            }
+        }
+
+        // 4. Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
